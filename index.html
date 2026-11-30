@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#6d84a2">
+<title>RetroBubble · 古早 iPhone 风聊天主题</title>
+<script>
+/* 第一帧之前就把颜色、壁纸、字体换好（不然会先闪一下默认的） */
+(function () {
+  try {
+    var d = document.documentElement;
+    var w = localStorage.getItem("rb-wall"); if (w) d.dataset.wall = w;
+    var f = localStorage.getItem("rb-font"); if (f) d.dataset.font = f;
+    var v = localStorage.getItem("rb-css"); if (v) d.style.cssText = v;
+    if (localStorage.getItem("rb-splash") !== "0") d.dataset.splash = "1";
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="./css/base.css">
+<link rel="stylesheet" href="./css/retro.css">
+</head>
+<body>
+<div class="phone">
+
+  <!-- ========== 聊天 ========== -->
+  <section class="view" data-view="chat">
+    <header class="topbar">
+      <button class="back" type="button" aria-label="返回"></button>
+      <div class="title"><h1 id="his-name-top">他</h1><span class="status"><i class="dot"></i>在线</span></div>
+      <span class="spacer"></span>
+    </header>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer" autocomplete="off">
+      <textarea id="text" rows="1" placeholder="发消息"></textarea>
+      <button class="send" type="submit" aria-label="发送" disabled></button>
+    </form>
+  </section>
+
+  <!-- ========== 组件 ========== -->
+  <section class="view page" data-view="kit" hidden>
+    <header class="topbar"><span class="spacer"></span><div class="title"><h1>组件</h1></div><span class="spacer"></span></header>
+    <div class="scroll">
+      <h3 class="sub">按钮</h3>
+      <div class="card">
+        <button class="btn wide" type="button">蓝色亮面按钮</button>
+        <button class="btn ghost wide" type="button">灰色亮面按钮</button>
+        <button class="btn danger wide" type="button">红色亮面按钮</button>
+      </div>
+      <h3 class="sub">列表</h3>
+      <div class="hub">
+        <button class="hub-card" type="button"><b>通用</b><span>点一下：那时候的蓝色选中</span></button>
+        <button class="hub-card breathe" type="button"><b>有新东西的一行</b><span>字会轻轻放大缩小</span></button>
+        <button class="hub-card" type="button" id="open-sheet"><b>弹出选项单</b><span>action sheet</span></button>
+        <button class="hub-card" type="button" id="open-lock"><b>看看锁屏</b><span>滑动来解锁</span></button>
+        <button class="hub-card" type="button" id="open-pad"><b>看看输密码</b><span>随便输 4 位</span></button>
+      </div>
+      <h3 class="sub">开关、分段、输入</h3>
+      <div class="card">
+        <label class="field check"><span>勿扰模式</span><input type="checkbox"></label>
+        <label class="field check"><span>飞行模式</span><input type="checkbox" checked></label>
+        <div class="chips" id="demo-seg"></div>
+        <label class="field"><span>输入框</span><input placeholder="写点什么"></label>
+        <label class="field"><span>滑条</span><input type="range" value="60"></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 外观 ========== -->
+  <section class="view page" data-view="look" hidden>
+    <header class="topbar"><span class="spacer"></span><div class="title"><h1>外观</h1></div><span class="spacer"></span></header>
+    <div class="scroll">
+      <h3 class="sub">气泡</h3>
+      <div class="card">
+        <div class="chips" id="look-side"></div>
+        <div class="bub-list" id="bub-list"></div>
+        <label class="field"><span>自己挑颜色</span><input type="color" id="bub-color"></label>
+        <label class="field"><span>透明度 <output id="bub-op-out">100%</output></span><input type="range" id="bub-op" min="30" max="100" step="5"></label>
+      </div>
+      <h3 class="sub">聊天壁纸</h3>
+      <div class="card">
+        <div class="chips" id="wall-chips"></div>
+        <button class="btn ghost wide" type="button" id="wall-photo-btn" hidden>换一张照片</button>
+        <input type="file" id="wall-file" accept="image/*" hidden>
+      </div>
+      <h3 class="sub">中文字体</h3>
+      <div class="card">
+        <div class="chips" id="font-chips"></div>
+        <p class="small">黑体-简是那时候的中文字。手机上没有这个字体的话，会自动退回苹方。</p>
+      </div>
+      <h3 class="sub">锁屏</h3>
+      <div class="card">
+        <label class="field check"><span>打开时先显示锁屏</span><input type="checkbox" id="splash-on"></label>
+        <label class="field"><span>他的名字（锁屏通知上显示）</span><input id="his-name" maxlength="12" placeholder="他"></label>
+      </div>
+      <button class="btn danger wide" type="button" id="reset">全部恢复默认</button>
+      <p class="small center">RetroBubble · 灵感来自 X 上的 Youyu0o · CC BY-NC 4.0</p>
+    </div>
+  </section>
+
+  <!-- 底部黑色 tab -->
+  <nav class="tabbar">
+    <button class="tab active" type="button" data-tab="chat">
+      <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6.1L4.5 21l4.2-2.3c1 .3 2.1.4 3.3.4 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>聊天</button>
+    <button class="tab" type="button" data-tab="kit">
+      <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>组件</button>
+    <button class="tab" type="button" data-tab="look">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2zM6.5 13a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>外观<i class="tdot"></i></button>
+  </nav>
+</div>
+
+<!-- 弹出选项单 -->
+<div class="overlay" id="sheet-wrap" hidden>
+  <div class="sheet">
+    <p class="sheet-note">那时候的 action sheet</p>
+    <button type="button">拍照</button>
+    <button type="button">从相册选</button>
+    <button type="button" class="danger">删除</button>
+    <button type="button" class="cancel">取消</button>
+  </div>
+</div>
+
+<!-- 锁屏：滑动来解锁 -->
+<div class="splash" id="splash" hidden>
+  <div class="sp-top"><div class="sp-time" id="sp-time"></div><div class="sp-date" id="sp-date"></div></div>
+  <div class="sp-notes" id="sp-notes"></div>
+  <div class="sp-bottom">
+    <div class="sp-track" id="sp-track">
+      <div class="sp-text">滑动来解锁</div>
+      <div class="sp-knob" id="sp-knob"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 9.5h9V5l7 7-7 7v-4.5H4z" fill="currentColor"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- 输密码 -->
+<div class="site-lock" id="site-lock" hidden>
+  <div class="sl-box">
+    <div class="sl-title">输入密码</div>
+    <div class="sl-sub" id="sl-sub">随便输 4 位试试</div>
+    <div class="sl-dots" id="sl-dots"></div>
+    <div class="sl-pad" id="sl-pad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="cancel" class="sl-fn">取消</button><button data-k="0">0</button><button data-k="del" class="sl-fn sl-del" aria-label="删除"><svg viewBox="0 0 32 24" width="34" height="26"><path d="M10 3h18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H10L2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 8.5l7 7M21.5 8.5l-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* 只管布局。颜色、质感都在 retro.css 里。 */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body { background: #1a1c20; font-family: var(--font); color: var(--text); overflow: hidden; }
+button, input, textarea, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* 手机上铺满；电脑上居中成一部手机的宽度 */
+.phone { position: relative; height: 100%; height: 100dvh; max-width: 430px; margin: 0 auto; display: flex; flex-direction: column;
+  overflow: hidden; background: var(--bg); }
+@media (min-width: 600px) { .phone { height: min(100dvh - 40px, 900px); margin-top: 20px; border-radius: 28px; box-shadow: 0 10px 40px rgba(0,0,0,.6); } }
+
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.topbar { flex: none; display: flex; align-items: center; gap: 8px; padding: calc(env(safe-area-inset-top) + 6px) 8px 6px; }
+.topbar .title { flex: 1; text-align: center; line-height: 1.15; }
+.topbar h1 { margin: 0; }
+.topbar .status { font-size: 11px; display: inline-flex; align-items: center; gap: 4px; }
+.topbar .dot { width: 7px; height: 7px; border-radius: 50%; background: #4cd964; display: inline-block; }
+.topbar .spacer, .topbar .back { width: 64px; flex: none; }
+.topbar .back { border: 0; cursor: pointer; }
+
+.messages { flex: 1; overflow-y: auto; padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.msg { display: flex; flex-direction: column; }
+.msg.me { align-items: flex-end; }
+.msg .body { white-space: pre-wrap; word-break: break-word; font-size: 16px; }
+.day { align-self: center; margin: 6px 0 2px; }
+.meta { font-size: 11px; margin: 2px 12px 0; }
+.typing { display: inline-flex; gap: 4px; padding: 6px 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; } .typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .3; } 40% { opacity: 1; } }
+
+.composer { flex: none; display: flex; gap: 8px; }
+.composer textarea { flex: 1; resize: none; font-size: 16px; line-height: 1.3; outline: none; max-height: 120px; }
+.send { border: 0; cursor: pointer; }
+
+.tabbar { flex: none; display: flex; }
+.tab { flex: 1; position: relative; border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; }
+.tab .tdot { position: absolute; right: calc(50% - 22px); }
+
+.page .scroll { flex: 1; overflow-y: auto; padding: 4px 10px 24px; }
+.card { padding: 10px 12px; margin-bottom: 8px; }
+.sub { margin: 16px 6px 6px; }
+.small { font-size: 12px; margin: 6px 2px; }
+.center { text-align: center; }
+.btn { display: inline-block; padding: 10px 14px; cursor: pointer; font-size: 16px; }
+.btn.wide { display: block; width: 100%; margin: 6px 0; }
+.hub-card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.chips button { padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; font-size: 14px; }
+.field.check { flex-direction: row; align-items: center; justify-content: space-between; font-size: 16px; }
+.field input:not([type=range]):not([type=checkbox]):not([type=color]) { padding: 8px 10px; font-size: 16px; outline: none; }
+.field input[type=color] { width: 100%; height: 36px; border: 0; padding: 0; background: none; }
+.bub-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.bub-opt { display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: 13px; cursor: pointer; border-radius: 8px; border: 1px solid; }
+.bub-sw { width: 18px; height: 18px; border-radius: 9px; flex: none; }
+
+.overlay { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 430px; display: flex; flex-direction: column; }
+.sheet-note { text-align: center; margin: 0 0 10px; font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 200; padding: 8px 16px; font-size: 14px; }
+
+/* 输密码 */
+.site-lock { position: fixed; inset: 0; z-index: 100; display: flex; }
+.sl-box { width: 100%; max-width: 430px; margin: 0 auto; text-align: center; }
+.sl-dots { display: flex; justify-content: center; }
+.sl-dots.shake { animation: sl-shake .35s; }
+@keyframes sl-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.sl-pad { display: grid; }
+.sl-pad button { cursor: pointer; }
+.sl-pad .sl-del { display: grid; place-items: center; }
+
+/* 电脑上：锁屏、密码页也只占手机那么宽 */
+.splash, .site-lock { left: 0; right: 0; margin: 0 auto; max-width: 430px; }
